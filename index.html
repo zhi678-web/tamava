@@ -18,7 +18,9 @@
 
 <header>
     <h1>TAMAVA</h1>
-    <p>紙アンケート自動集計システム</p>
+    <p>紙アンケート自動集計システム</p><p id="offlineStatus">
+    オフライン機能：準備中...
+</p>
 </header>
 
 <!-- サイドメニュー -->
@@ -579,6 +581,90 @@
 
 <script async src="opencv.js"></script>
 <script src="script.js"></script>
+
+<script>
+
+if ("serviceWorker" in navigator) {
+
+    window.addEventListener("load", async () => {
+
+        const status =
+            document.getElementById("offlineStatus");
+
+        try {
+
+            await navigator.serviceWorker.register("./sw.js", {
+                updateViaCache: "none"
+            });
+
+            await Promise.race([
+
+                navigator.serviceWorker.ready,
+
+                new Promise((_, reject) => {
+
+                    setTimeout(() => {
+                        reject(new Error("準備未完了"));
+                    }, 90000);
+
+                })
+
+            ]);
+
+            const cache = await caches.open("tamava-cache-v2");
+
+            const files = [
+                "./index.html",
+                "./style.css",
+                "./script.js",
+                "./opencv.js",
+                "./manifest.json",
+                "./icon-192.png",
+                "./icon-512.png"
+            ];
+
+            const results = await Promise.all(
+                files.map(file => cache.match(file))
+            );
+
+            const count = results.filter(Boolean).length;
+
+            if (
+                count === files.length &&
+                navigator.serviceWorker.controller
+            ) {
+
+                status.textContent =
+                    "● オフライン利用可能";
+
+                status.style.color = "#16a34a";
+
+            } else {
+
+                status.textContent =
+                    "● オフライン準備中（" +
+                    count + "/7）再起動してください";
+
+                status.style.color = "#f59e0b";
+
+            }
+
+        } catch (error) {
+
+            status.textContent =
+                "● オフライン準備失敗";
+
+            status.style.color = "#dc2626";
+
+            console.error(error);
+
+        }
+
+    });
+
+}
+
+</script>
 
 </body>
 </html>
