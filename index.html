@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TAMAVA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ヘッダー -->
+
+<header>
+    <h1>TAMAVA</h1>
+    <p>紙アンケート自動集計システム</p>
+</header>
+
+<!-- サイドメニュー -->
+
+<aside id="sidebar">
+
+    <div class="sidebar-brand">
+        <div class="brand-icon">T</div>
+        <h2>TAMAVA</h2>
+        <p>アンケート管理システム</p>
+    </div>
+
+    <p class="menu-label">MENU</p>
+
+    <nav class="sidebar-menu">
+
+        <button class="nav-item active" data-page="home">
+            ▣　ホーム
+        </button>
+
+        <button class="nav-item" data-page="events">
+            ◇　イベント管理
+        </button>
+
+        <button class="nav-item" data-page="create">
+            ＋　アンケート作成
+        </button>
+
+        <button class="nav-item" data-page="scan">
+            ◎　アンケート読み取り
+        </button>
+
+        <button class="nav-item" data-page="analysis">
+            ▥　集計・分析
+        </button>
+
+        <button class="nav-item" data-page="history">
+            ≡　回答履歴
+        </button>
+
+        <button class="nav-item" data-page="backup">
+            ⚙　データ管理
+        </button>
+
+    </nav>
+
+    <div class="sidebar-footer">
+        TAMAVA<br>
+        Version 1.0 Preview
+    </div>
+
+</aside>
+
+<button id="mobileMenu" type="button">
+    ☰ メニュー
+</button>
+
+<div id="mobileOverlay" hidden></div>
+
+<!-- メイン画面 -->
+
+<main>
+
+    <!-- ホーム -->
+
+    <section class="card" id="homePage">
+
+        <div class="welcome-panel">
+
+            <p class="welcome-label">
+                SURVEY MANAGEMENT SYSTEM
+            </p>
+
+            <h1>TAMAVA</h1>
+
+            <p>
+                タマリズム専用！！紙アンケートの作成・読み取り・集計を、
+                ひとつのアプリで。
+            </p>
+
+        </div>
+
+        <h2>現在のイベント</h2>
+
+        <div id="homeEventName">
+            イベント未選択
+        </div>
+
+        <div class="home-stats">
+
+            <div class="home-stat">
+                <span>登録済み回答</span>
+                <strong id="homeCount">0枚</strong>
+            </div>
+
+            <div class="home-stat">
+                <span>総合平均評価</span>
+                <strong id="homeAverage">―</strong>
+            </div>
+
+            <div class="home-stat">
+                <span>高評価率</span>
+                <strong id="homePositive">―</strong>
+            </div>
+
+            <div class="home-stat">
+                <span>登録イベント数</span>
+                <strong id="homeEvents">0件</strong>
+            </div>
+
+        </div>
+
+        <h2>クイックアクセス</h2>
+
+        <div class="quick-grid">
+
+            <button class="quick-card" data-open="create">
+                <span>＋</span>
+                <strong>アンケート作成</strong>
+                <small>質問の設定・用紙の印刷</small>
+            </button>
+
+            <button class="quick-card" data-open="scan">
+                <span>◎</span>
+                <strong>アンケート読み取り</strong>
+                <small>カメラ撮影・回答認識</small>
+            </button>
+
+            <button class="quick-card" data-open="analysis">
+                <span>▥</span>
+                <strong>集計・分析</strong>
+                <small>平均評価・グラフ・CSV出力</small>
+            </button>
+
+            <button class="quick-card" data-open="events">
+                <span>◇</span>
+                <strong>イベント管理</strong>
+                <small>イベントの作成・切り替え</small>
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- イベント管理 -->
+
+    <section class="card">
+
+        <h2>イベント管理</h2>
+
+        <div class="event-badge" id="currentEventName">
+            イベント未選択
+        </div>
+
+        <h3>イベントを切り替える</h3>
+
+        <select id="eventSelect"></select>
+
+        <h3>イベント名</h3>
+
+        <input type="text"
+               id="eventName"
+               placeholder="イベント名を入力">
+
+        <div class="event-buttons">
+
+            <button class="button" id="createEvent">
+                ＋ 新規イベント
+            </button>
+
+            <button class="button" id="renameEvent">
+                名前を変更
+            </button>
+
+            <button class="delete-button" id="deleteEvent">
+                イベントを削除
+            </button>
+
+        </div>
+
+        <p id="eventStatus"></p>
+
+    </section>
+
+    <!-- アンケート作成 -->
+
+    <section class="card">
+
+        <h2>アンケート作成</h2>
+
+        <div class="survey-manager">
+
+            <h3>保存済みアンケート</h3>
+
+            <select id="savedSurveyList">
+                <option value="">アンケートを選択</option>
+            </select>
+
+            <div class="manager-buttons">
+
+                <button class="button" id="saveTemplate">
+                    アンケートを保存
+                </button>
+
+                <button class="button" id="loadTemplate">
+                    呼び出す
+                </button>
+
+                <button class="button" id="newTemplate">
+                    新規作成
+                </button>
+
+                <button class="delete-button" id="deleteTemplate">
+                    削除
+                </button>
+
+            </div>
+
+            <p id="templateStatus"></p>
+
+        </div>
+
+        <label>アンケートのタイトル</label>
+
+        <input type="text"
+               id="surveyTitle"
+               placeholder="来場者アンケート">
+
+        <h3>質問項目</h3>
+
+        <div id="questionList"></div>
+
+        <button class="button" id="addQuestion">
+            ＋ 質問を追加
+        </button>
+
+        <h3>自由記述欄</h3>
+
+        <label>
+            <input type="checkbox"
+                   id="includeComment"
+                   checked>
+
+            自由記述欄を追加する
+        </label>
+
+        <input type="text"
+               id="commentTitle"
+               value="ご意見・ご感想をお聞かせください。">
+
+        <button class="button" id="generateSurvey">
+            アンケート用紙を生成
+        </button>
+
+    </section>
+
+    <!-- 印刷プレビュー -->
+
+    <section class="card" id="printSection" hidden>
+
+        <h2>アンケート用紙プレビュー</h2>
+
+        <button class="button" id="printSurvey">
+            印刷・PDF保存
+        </button>
+
+        <div id="surveyPreview">
+            <div id="surveyPaper"></div>
+        </div>
+
+    </section>
+
+    <!-- アンケート読み取り -->
+
+    <section class="card">
+
+        <h2>アンケート読み取り</h2>
+
+        <div class="scan-counter-panel">
+
+            <span>現在のイベントの集計枚数</span>
+
+            <strong id="scanCount">0枚</strong>
+
+        </div>
+
+        <div class="scan-settings">
+
+            <label class="scan-setting">
+
+                <input type="checkbox"
+                       id="autoAnalyze"
+                       checked>
+
+                撮影・画像選択後に自動解析する
+
+            </label>
+
+        </div>
+
+        <div id="scanNotification" hidden></div>
+
+        <p>
+            回答済みのアンケート用紙を
+            取り込んでください。
+        </p>
+
+        <label class="button">
+
+            画像を選択
+
+            <input type="file"
+                   id="imageInput"
+                   accept="image/*"
+                   hidden>
+
+        </label>
+
+        <label class="button">
+
+            カメラで撮影
+
+            <input type="file"
+                   id="cameraInput"
+                   accept="image/*"
+                   capture="environment"
+                   hidden>
+
+        </label>
+
+        <img id="preview"
+             alt="アンケート画像"
+             hidden>
+
+        <p id="status">
+            画像が選択されていません
+        </p>
+
+        <p id="opencvStatus">
+            画像認識エンジンを準備しています...
+        </p>
+
+        <button class="button"
+                id="analyzeImage"
+                disabled>
+
+            アンケートを解析する
+
+        </button>
+
+        <canvas id="outputCanvas" hidden></canvas>
+
+        <div id="recognitionResult" hidden>
+
+            <h3>マークシート読み取り結果</h3>
+
+            <p>読み取り結果を確認してください。</p>
+
+            <div id="answerList"></div>
+
+            <button class="button"
+                    id="registerAnswer"
+                    disabled>
+
+                回答を確定・登録する
+
+            </button>
+
+            <p id="registerStatus"></p>
+
+            <button class="button"
+                    id="registerAndNext"
+                    disabled>
+
+                回答を登録して次の撮影へ
+
+            </button>
+
+        </div>
+
+        <button class="button" id="clearScan">
+            読み取りをリセット
+        </button>
+
+    </section>
+
+    <!-- 集計状況 -->
+
+    <section class="card">
+
+        <h2>集計状況</h2>
+
+        <div class="counter" id="count">0</div>
+
+        <p>集計済みアンケート数</p>
+
+    </section>
+
+    <!-- 集計・分析 -->
+
+    <section class="card">
+
+        <h2>集計結果</h2>
+
+        <div id="analysisDashboard">
+
+            <h3>分析ダッシュボード</h3>
+
+            <div class="dashboard-grid">
+
+                <div class="dashboard-item">
+                    <span>総回答数</span>
+                    <strong id="dashboardTotal">0枚</strong>
+                </div>
+
+                <div class="dashboard-item">
+                    <span>総合平均評価</span>
+                    <strong id="dashboardAverage">―</strong>
+                </div>
+
+                <div class="dashboard-item">
+                    <span>高評価率</span>
+                    <strong id="dashboardPositive">―</strong>
+                </div>
+
+                <div class="dashboard-item">
+                    <span>低評価率</span>
+                    <strong id="dashboardNegative">―</strong>
+                </div>
+
+                <div class="dashboard-item">
+                    <span>有効回答率</span>
+                    <strong id="dashboardValid">―</strong>
+                </div>
+
+            </div>
+
+            <h3>質問別評価ランキング</h3>
+
+            <div id="questionRanking"></div>
+
+        </div>
+
+        <div class="export-buttons">
+
+            <button class="button export-button"
+                    id="exportRaw">
+
+                回答データをCSV出力
+
+            </button>
+
+            <button class="button export-button"
+                    id="exportSummary">
+
+                集計結果をCSV出力
+
+            </button>
+
+        </div>
+
+        <div id="summaryResults">
+            まだ回答データがありません。
+        </div>
+
+        <!-- 回答履歴 -->
+
+        <h2>回答履歴</h2>
+
+        <div id="answerHistory"></div>
+
+        <dialog id="editDialog">
+
+            <h2>回答データの編集</h2>
+
+            <p id="editRecordInfo"></p>
+
+            <div id="editAnswerList"></div>
+
+            <div class="edit-buttons">
+
+                <button class="button" id="saveEdit">
+                    変更を保存
+                </button>
+
+                <button class="button" id="cancelEdit">
+                    キャンセル
+                </button>
+
+            </div>
+
+        </dialog>
+
+        <button class="delete-button" id="resetAnswers">
+            すべての回答を削除
+        </button>
+
+    </section>
+
+    <!-- データ管理 -->
+
+    <section class="card">
+
+        <h2>データ管理</h2>
+
+        <div class="backup-panel">
+
+            <h3>バックアップ</h3>
+
+            <p>
+                イベント・アンケート・回答データを
+                一括保存できます。
+            </p>
+
+            <button class="button" id="exportBackup">
+                バックアップを保存
+            </button>
+
+            <hr>
+
+            <h3>データの復元</h3>
+
+            <p>
+                保存したバックアップファイルから
+                データを復元します。
+            </p>
+
+            <label class="button" id="importBackupLabel">
+
+                バックアップを読み込む
+
+                <input type="file"
+                       id="importBackup"
+                       accept=".json,application/json"
+                       hidden>
+
+            </label>
+
+            <p class="backup-warning">
+                ※復元すると現在のデータが上書きされます。
+            </p>
+
+            <p id="backupStatus"></p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- フッター -->
+
+<footer>
+    TAMAVA - Version 1.0 Preview
+</footer>
+
+<!-- JavaScript -->
+
+<script async src="opencv.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
